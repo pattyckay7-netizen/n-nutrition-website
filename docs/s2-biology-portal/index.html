@@ -54,7 +54,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 <p class="small">Please review your answers before submitting. You must answer all 20 questions.</p>
 </section>
 <section class="panel hidden result" id="result" aria-live="polite">
-<h2>Examination Result</h2><p id="studentResult"></p><div class="score" id="score"></div><h2 id="status"></h2><p id="remark"></p>
+<h2>Examination Result</h2><p id="studentResult"></p><div class="score" id="score"></div><h2 id="status"></h2><p id="remark"></p><p id="saveStatus" class="small" aria-live="polite"></p>
 <div class="review" id="review"></div>
 <button class="primary" onclick="location.reload()">Finish</button>
 </section>
@@ -87,5 +87,39 @@ const root=document.getElementById("questions");
 data.forEach((item,i)=>{const box=document.createElement("div");box.className="question";const h=document.createElement("h3");h.textContent=(i+1)+". "+item[0];box.appendChild(h);item[1].forEach((opt,j)=>{const lab=document.createElement("label");lab.className="option";const radio=document.createElement("input");radio.type="radio";radio.name="q"+i;radio.value=j;radio.addEventListener("change",()=>{answers[i]=j;updateProgress()});const span=document.createElement("span");span.textContent=letters[j]+". "+opt;lab.append(radio,span);box.appendChild(lab)});root.appendChild(box)});
 function updateProgress(){const n=Object.keys(answers).length;document.getElementById("count").textContent=n+" / 20 answered";document.getElementById("bar").style.width=(n/20*100)+"%";document.getElementById("submit").disabled=n!==20}
 document.getElementById("start").addEventListener("click",()=>{if(!document.getElementById("student").value.trim()){alert("Please enter the student's full name.");return}document.getElementById("intro").classList.add("hidden");document.getElementById("exam").classList.remove("hidden");window.scrollTo(0,0)});
-document.getElementById("quiz").addEventListener("submit",e=>{e.preventDefault();if(Object.keys(answers).length!==20)return;let score=0;data.forEach((q,i)=>{if(answers[i]===q[2])score++});document.getElementById("exam").classList.add("hidden");document.getElementById("result").classList.remove("hidden");document.getElementById("studentResult").textContent="Student: "+document.getElementById("student").value.trim();document.getElementById("score").textContent=score+"/20";const passed=score>=15;document.getElementById("status").textContent=passed?"PASS":"FAIL";document.getElementById("status").className=passed?"pass":"fail";document.getElementById("remark").textContent=passed?"Congratulations. You have achieved the pass mark.":"You scored below the required pass mark of 15.";const review=document.getElementById("review");const title=document.createElement("h3");title.textContent="Answer Review";review.appendChild(title);data.forEach((q,i)=>{const p=document.createElement("div");p.className="review-item";const ok=answers[i]===q[2];p.textContent=(i+1)+". Your answer: "+letters[answers[i]]+" · Correct answer: "+letters[q[2]]+" — "+(ok?"Correct":"Incorrect");p.style.color=ok?"#13733a":"#b42318";review.appendChild(p)});window.scrollTo(0,0)});
+document.getElementById("quiz").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(Object.keys(answers).length!==20)return;
+ const studentName=document.getElementById("student").value.trim();
+ let score=0;data.forEach((q,i)=>{if(answers[i]===q[2])score++});
+ document.getElementById("exam").classList.add("hidden");
+ document.getElementById("result").classList.remove("hidden");
+ document.getElementById("studentResult").textContent="Student: "+studentName;
+ document.getElementById("score").textContent=score+"/20";
+ const passed=score>=15;
+ document.getElementById("status").textContent=passed?"PASS":"FAIL";
+ document.getElementById("status").className=passed?"pass":"fail";
+ document.getElementById("remark").textContent=passed?"Congratulations. You have achieved the pass mark.":"You scored below the required pass mark of 15.";
+ const review=document.getElementById("review");
+ const title=document.createElement("h3");title.textContent="Answer Review";review.appendChild(title);
+ data.forEach((q,i)=>{const p=document.createElement("div");p.className="review-item";const ok=answers[i]===q[2];p.textContent=(i+1)+". Your answer: "+letters[answers[i]]+" · Correct answer: "+letters[q[2]]+" — "+(ok?"Correct":"Incorrect");p.style.color=ok?"#13733a":"#b42318";review.appendChild(p)});
+ const saveStatus=document.getElementById("saveStatus");
+ saveStatus.textContent="Saving your result securely…";
+ window.scrollTo(0,0);
+ try{
+   const response=await fetch("https://ffthwgjczgfzenqzzhto.supabase.co/functions/v1/submit-s2-biology-result",{
+     method:"POST",
+     headers:{"Content-Type":"application/json","apikey":"sb_publishable_OSFOuk4xaJcPey_GB8Y4Rg_d_2ZAuDV"},
+     body:JSON.stringify({student_name:studentName,answers:data.map((_,i)=>answers[i])})
+   });
+   const payload=await response.json();
+   if(!response.ok||!payload.saved)throw new Error(payload.error||"Save failed");
+   saveStatus.textContent="Result saved successfully.";
+   saveStatus.style.color="#13733a";
+ }catch(error){
+   saveStatus.textContent="Result displayed, but saving failed. Please inform the teacher.";
+   saveStatus.style.color="#b42318";
+   console.error(error);
+ }
+});
 </script></body></html>
