@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07552d">
+<title>Teacher Results | Senior Two Biology</title>
+<style>
+:root{--green:#07552d;--deep:#003b22;--pale:#edf7f0;--ink:#17251c;--muted:#66756b;--line:#dce7df}
+*{box-sizing:border-box}body{margin:0;background:#f3f6f3;color:var(--ink);font:15px/1.5 Arial,sans-serif}
+header{background:linear-gradient(120deg,var(--deep),#08743b);color:#fff;padding:25px 16px;text-align:center}
+header h1{margin:4px 0;font-size:26px}header p{margin:0;opacity:.9}
+main{max-width:1050px;margin:24px auto;padding:0 14px 40px}
+.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:0 5px 20px #183d2410}
+label{display:block;font-weight:700;margin:10px 0 6px}input{width:100%;padding:12px;border:1px solid #bdcec1;border-radius:8px;font-size:16px}
+button{border:0;border-radius:9px;padding:11px 16px;font-weight:700;font-size:14px;cursor:pointer;background:var(--green);color:white}
+button.secondary{background:#e6f3e9;color:var(--deep)}button:disabled{opacity:.5}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.muted{color:var(--muted);font-size:13px}
+.status{margin-top:12px;color:#9b1c1c}.hidden{display:none}
+.stats{display:flex;gap:12px;flex-wrap:wrap}.stat{background:var(--pale);border-radius:10px;padding:12px 16px;min-width:120px}.stat strong{display:block;font-size:22px;color:var(--deep)}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:580px}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}th{background:#f5f8f5;color:var(--deep)}.pass{color:#13733a;font-weight:700}.fail{color:#b42318;font-weight:700}
+</style>
+</head>
+<body>
+<header><h1>Senior Two Biology</h1><p>Private Teacher Results Dashboard</p></header>
+<main>
+<section class="panel" id="loginPanel">
+<h2>Teacher sign in</h2>
+<p class="muted">Sign in with the teacher account authorised in Supabase. Student results are not publicly readable.</p>
+<label for="email">Teacher email</label><input id="email" type="email" autocomplete="username" required>
+<label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
+<div class="actions" style="margin-top:14px"><button id="login">Sign in</button></div>
+<p class="status" id="loginStatus" role="status"></p>
+</section>
+<section class="panel hidden" id="dashboard">
+<div class="actions" style="justify-content:space-between"><div><h2 style="margin:0">Exam results</h2><p class="muted" style="margin:4px 0">Newest submissions appear first.</p></div><div class="actions"><button class="secondary" id="refresh">Refresh</button><button class="secondary" id="csv">Download CSV</button><button id="logout">Sign out</button></div></div>
+<div class="stats" style="margin:16px 0"><div class="stat"><strong id="total">0</strong><span>Total students</span></div><div class="stat"><strong id="passed">0</strong><span>Passed</span></div><div class="stat"><strong id="average">—</strong><span>Average score</span></div></div>
+<p class="status" id="dashStatus" role="status"></p>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Student name</th><th>Score</th><th>Result</th><th>Submitted</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0"></script>
+<script>
+const SUPABASE_URL="https://ffthwgjczgfzenqzzhto.supabase.co";
+const SUPABASE_KEY="sb_publishable_OSFOuk4xaJcPey_GB8Y4Rg_d_2ZAuDV";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let cached=[];
+const $=id=>document.getElementById(id);
+function showDashboard(){ $("loginPanel").classList.add("hidden"); $("dashboard").classList.remove("hidden"); loadResults(); }
+async function loadResults(){
+ $("dashStatus").textContent="Loading results…";
+ const {data,error}=await db.from("s2_biology_results").select("student_name,score,total_marks,passed,submitted_at").order("submitted_at",{ascending:false});
+ if(error){$("dashStatus").textContent="Could not load results: "+error.message;return;}
+ cached=data||[];$("total").textContent=cached.length;
+ $("passed").textContent=cached.filter(x=>x.passed).length;
+ $("average").textContent=cached.length?(cached.reduce((s,x)=>s+x.score,0)/cached.length).toFixed(1)+"/20":"—";
+ $("rows").replaceChildren();
+ cached.forEach((item,i)=>{
+  const tr=document.createElement("tr");
+  const values=[String(i+1),item.student_name,item.score+"/"+item.total_marks,item.passed?"PASS":"FAIL",new Date(item.submitted_at).toLocaleString()];
+  values.forEach((v,j)=>{const td=document.createElement("td");td.textContent=v;if(j===3)td.className=item.passed?"pass":"fail";tr.appendChild(td)});
+  $("rows").appendChild(tr);
+ });
+ $("dashStatus").textContent=cached.length?"Results loaded successfully.":"No exam results have been submitted yet.";
+}
+$("login").addEventListener("click",async()=>{
+ $("loginStatus").textContent="Signing in…";
+ const {data,error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
+ if(error){$("loginStatus").textContent=error.message;return;}
+ if(data.user?.app_metadata?.role!=="teacher"){
+  await db.auth.signOut();$("loginStatus").textContent="This account is not authorised as a teacher. Ask the project administrator to assign the teacher role.";return;
+ }
+ showDashboard();
+});
+$("refresh").addEventListener("click",loadResults);
+$("logout").addEventListener("click",async()=>{await db.auth.signOut();$("dashboard").classList.add("hidden");$("loginPanel").classList.remove("hidden");$("password").value="";});
+$("csv").addEventListener("click",()=>{
+ const quote=v=>'"'+String(v??"").replaceAll('"','""')+'"';
+ const lines=[["Student name","Score","Total marks","Result","Submitted at"],...cached.map(x=>[x.student_name,x.score,x.total_marks,x.passed?"PASS":"FAIL",x.submitted_at])];
+ const blob=new Blob([lines.map(row=>row.map(quote).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"});
+ const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="s2-biology-results.csv";a.click();URL.revokeObjectURL(url);
+});
+(async()=>{const {data}=await db.auth.getSession();if(data.session){if(data.session.user.app_metadata?.role==="teacher")showDashboard();else await db.auth.signOut();}})();
+</script>
+</body></html>
