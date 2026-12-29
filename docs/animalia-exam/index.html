@@ -3,92 +3,67 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#07552d">
-<title>S2 Biology Exam | Kingdom Animalia</title>
+<title>Senior Two Biology Examination</title>
 <style>
-:root{--green:#07552d;--deep:#003b22;--leaf:#138044;--pale:#edf7e7;--ink:#173d29;--muted:#66786c;--line:#dce9de}
+:root{--green:#07552d;--deep:#003b22;--leaf:#138044;--ink:#173d29;--muted:#66786c;--line:#dce9de}
 *{box-sizing:border-box}body{margin:0;background:#f4f8f2;color:var(--ink);font:15px/1.55 Inter,Segoe UI,Arial,sans-serif}
-header{background:linear-gradient(115deg,#003b22,#08783b);color:white;padding:25px 18px}
-.head{max-width:900px;margin:auto}.brand{font-size:12px;font-weight:800;letter-spacing:.16em;color:#d8efcf}.head h1{font-size:clamp(25px,5vw,38px);line-height:1.15;margin:9px 0 5px}.head p{margin:0;color:#e0f0e4}
-main{max-width:900px;margin:24px auto;padding:0 14px 45px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:clamp(17px,3vw,27px);box-shadow:0 8px 24px #123d1d0b;margin-bottom:17px}
+header{background:linear-gradient(115deg,#003b22,#08783b);color:#fff;padding:25px 18px}.head{max-width:900px;margin:auto}.brand{font-size:12px;font-weight:800;letter-spacing:.16em;color:#d8efcf}.head h1{font-size:clamp(25px,5vw,38px);line-height:1.15;margin:9px 0 5px}.head p{margin:0;color:#e0f0e4}
+main{max-width:900px;margin:24px auto;padding:0 14px 45px}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(17px,3vw,27px);box-shadow:0 8px 24px #123d1d0b;margin-bottom:17px}
 .meta{display:flex;flex-wrap:wrap;gap:10px 20px;color:#476452;font-weight:700;font-size:13px;margin:8px 0 20px}.instructions{background:#eff7eb;border-left:4px solid var(--leaf);padding:12px 15px;border-radius:8px;color:#315b3e}
 h2{font-size:19px;color:var(--green);margin:0 0 14px}.field{margin:13px 0}label{font-weight:750;display:block;margin-bottom:6px}input[type=text],textarea{width:100%;border:1px solid #cbdccc;border-radius:10px;padding:12px;font:inherit;color:var(--ink);background:#fcfefb}input:focus,textarea:focus{outline:3px solid #13804420;border-color:var(--leaf)}
 .question{padding:15px 0;border-top:1px solid #edf1ed}.question:first-of-type{border-top:0}.qtitle{font-weight:750;margin:0 0 10px}.mark{font-size:12px;color:var(--muted);font-weight:600}
 .options{display:grid;gap:8px}.option{display:flex;align-items:flex-start;gap:9px;padding:9px 11px;border:1px solid #e2ebe3;border-radius:9px;background:#fbfdfb;font-weight:500;cursor:pointer}.option:has(input:checked){border-color:#138044;background:#eff8eb}.option input{margin-top:4px;accent-color:#08783b}
-textarea{min-height:88px;resize:vertical}.submit{width:100%;border:0;border-radius:12px;background:linear-gradient(100deg,#00552b,#0b8744);color:white;font-size:16px;font-weight:850;padding:15px;cursor:pointer}.submit:disabled{opacity:.6;cursor:wait}.status{display:none;margin-top:14px;padding:13px;border-radius:10px;font-weight:700}.status.show{display:block}.success{background:#e7f7e9;color:#07552d}.error{background:#fff0ef;color:#a32118}.small{font-size:12px;color:var(--muted)}footer{text-align:center;color:#748276;font-size:12px;padding:12px}
+textarea{min-height:88px;resize:vertical}.submit{width:100%;border:0;border-radius:12px;background:linear-gradient(100deg,#00552b,#0b8744);color:white;font-size:16px;font-weight:850;padding:15px;cursor:pointer}.submit:disabled{opacity:.6;cursor:wait}.status{display:none;margin-top:14px;padding:13px;border-radius:10px;font-weight:700}.status.show{display:block}.success{background:#e7f7e9;color:#07552d}.error{background:#fff0ef;color:#a32118}.small{font-size:12px;color:var(--muted)}
 @media(min-width:650px){.options{grid-template-columns:1fr 1fr}}
 </style></head>
 <body>
-<header><div class="head"><div class="brand">BIOLOGY • SENIOR 2</div><h1>Unit 1: Classification of Living Organisms</h1><p>Kingdom Animalia — Online Test</p></div></header>
-<main>
-<form id="examForm">
-<section class="panel">
-<h2>Student information</h2>
+<header><div class="head"><div class="brand">BIOLOGY • SENIOR TWO</div><h1>Senior Two Biology Examination</h1><p>Based on S2 Biology Notes 2026–2027</p></div></header>
+<main><form id="examForm">
+<section class="panel"><h2>Student information</h2>
 <div class="field"><label for="studentName">Student's full name *</label><input id="studentName" name="studentName" type="text" autocomplete="name" required></div>
 <div class="field"><label for="studentClass">Class *</label><input id="studentClass" name="studentClass" type="text" placeholder="e.g. S2 A" required></div>
-<div class="meta"><span>Time: 45 minutes</span><span>Total marks: 30</span><span>Answer all questions</span></div>
-<div class="instructions">Choose one answer for each multiple-choice question. Answer the written questions in the spaces provided. Check your answers before submitting.</div>
+<div class="meta"><span>Total: 27 marks</span><span>Section A: 10 marks</span><span>Section B: 17 marks</span></div>
+<div class="instructions"><strong>Instructions:</strong> Answer all questions. Choose the best answer in Section A. Write your answers clearly in Section B, then submit your work.</div>
 </section>
-<section class="panel"><h2>Section A: Multiple-choice questions <span class="mark">(20 marks)</span></h2>
-<div id="mcqs"></div></section>
-<section class="panel"><h2>Section B: Open-ended questions <span class="mark">(10 marks)</span></h2>
-<div class="question"><p class="qtitle">21. (3 marks) Define the following terms:</p>
-<div class="field"><label for="w21a">a) Classification</label><textarea id="w21a" required></textarea></div>
-<div class="field"><label for="w21b">b) Vertebrates</label><textarea id="w21b" required></textarea></div>
-<div class="field"><label for="w21c">c) Invertebrates</label><textarea id="w21c" required></textarea></div></div>
-<div class="question"><p class="qtitle">22. (3 marks) State three characteristics of animals belonging to Kingdom Animalia.</p><textarea id="w22" required></textarea></div>
-<div class="question"><p class="qtitle">23. (4 marks) Name the five main classes of vertebrates and give one example of an animal belonging to each class.</p><textarea id="w23" required></textarea></div>
+<section class="panel"><h2>Section A: Multiple Choice <span class="mark">(10 × 1 = 10 marks)</span></h2><p>Choose the best answer.</p><div id="mcqs"></div></section>
+<section class="panel"><h2>Section B: Written Questions <span class="mark">(17 marks)</span></h2><p>Answer all questions.</p>
+<div class="question"><p class="qtitle">1. Animal classification</p>
+<div class="field"><label for="w1a">a. State two characteristics of mammals. (2 marks)</label><textarea id="w1a" required></textarea></div>
+<div class="field"><label for="w1b">b. Give two differences between insects and arachnids. (2 marks)</label><textarea id="w1b" required></textarea></div>
+<div class="field"><label for="w1c">c. Name one useful arthropod and one harmful arthropod, stating how each affects people or the environment. (2 marks)</label><textarea id="w1c" required></textarea></div></div>
+<div class="question"><p class="qtitle">2. Ecology</p>
+<div class="field"><label for="w2a">a. Define ecosystem and population. (2 marks)</label><textarea id="w2a" required></textarea></div>
+<div class="field"><label for="w2b">b. Construct a food chain using these organisms: grass, snake, grasshopper, frog. (2 marks)</label><textarea id="w2b" required></textarea></div>
+<div class="field"><label for="w2c">c. Explain what happens to energy as it passes from one trophic level to the next. (1 mark)</label><textarea id="w2c" required></textarea></div></div>
+<div class="question"><p class="qtitle">3. Transport across the cell membrane and food tests</p>
+<div class="field"><label for="w3a">a. State one difference between diffusion and active transport. (2 marks)</label><textarea id="w3a" required></textarea></div>
+<div class="field"><label for="w3b">b. Describe how to test a food sample for starch and give the positive result. (2 marks)</label><textarea id="w3b" required></textarea></div>
+<div class="field"><label for="w3c">c. What is meant by a balanced diet? (2 marks)</label><textarea id="w3c" required></textarea></div></div>
 </section>
-<section class="panel"><button id="submitBtn" class="submit" type="submit">Submit my answers</button><div id="status" class="status" role="status" aria-live="polite"></div><p class="small">After submission, your answers will be sent to your teacher's examination records. Do not submit more than once.</p></section>
-</form>
-<footer>Senior 2 Biology • Kingdom Animalia</footer>
-</main>
+<section class="panel"><button id="submitBtn" class="submit" type="submit">Submit my answers</button><div id="status" class="status" role="status" aria-live="polite"></div><p class="small">Check your answers before submitting. After successful submission, you cannot edit this attempt.</p></section>
+</form><p class="small" style="text-align:center">Senior Two Biology • 2026–2027</p></main>
 <script>
 const SUPABASE_URL="https://ffthwgjczgfzenqzzhto.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_OSFOuk4xaJcPey_GB8Y4Rg_d_2ZAuDV";
 const questions=[
-["What is classification in biology?",["The study of plants only.","Grouping living organisms according to their similarities and differences.","The study of diseases.","The process of eating food."]],
-["How many kingdoms are commonly recognized in the five-kingdom classification system?",["Two","Three","Five","Seven"]],
-["Which kingdom includes animals?",["Plantae","Fungi","Animalia","Monera"]],
-["Animals are generally:",["Multicellular organisms.","Unicellular organisms.","Organisms that make their own food.","Non-living organisms."]],
-["Which of the following is a characteristic of Kingdom Animalia?",["They have cell walls.","They make their own food through photosynthesis.","They obtain food from other organisms.","They are all microscopic."]],
-["Animals that have a backbone are called:",["Invertebrates","Vertebrates","Arthropods","Molluscs"]],
-["Which of the following is an invertebrate?",["Fish","Frog","Earthworm","Bird"]],
-["Which animal belongs to the class Mammalia?",["Crocodile","Cow","Fish","Frog"]],
-["Which of these animals has feathers?",["Bat","Snake","Bird","Lizard"]],
-["Which group of animals has scales and usually lays eggs on land?",["Mammals","Reptiles","Birds","Amphibians"]],
-["Which animal is an amphibian?",["Frog","Goat","Eagle","Shark"]],
-["Fish breathe mainly using:",["Lungs","Skin","Gills","Nostrils"]],
-["Which of the following animals is a vertebrate?",["Butterfly","Snail","Spider","Dog"]],
-["Which group of animals has jointed legs and a hard external skeleton?",["Arthropods","Mammals","Amphibians","Fish"]],
-["Which animal belongs to the group Arthropoda?",["Earthworm","Butterfly","Snail","Frog"]],
-["Which of the following is a characteristic of mammals?",["They have feathers.","They produce milk to feed their young.","They have gills.","They all lay eggs."]],
-["Which animal lives both in water and on land during its life cycle?",["Frog","Cow","Eagle","Snake"]],
-["Which of these animals is a reptile?",["Chicken","Whale","Snake","Rabbit"]],
-["What is the main purpose of classifying animals?",["To make animals bigger.","To understand and identify animals easily.","To change their habitats.","To make animals reproduce."]],
-["Which of the following is an example of a mollusc?",["Snail","Lion","Grasshopper","Frog"]]
+["Which feature is common to all animals?",["They have cell walls","They make their own food","They are multicellular","They have chloroplasts"]],
+["Which group of chordates uses gills and fins to live in water?",["Mammalia","Pisces","Aves","Reptilia"]],
+["An arthropod has:",["Jointed appendages and a segmented body","A soft body and no legs","A backbone and feathers","A moist, scaleless body"]],
+["Which organism is a decomposer in a food chain?",["Maize","Caterpillar","Bird","Fungus"]],
+["The maximum population an area can support without being strained is its:",["Biomass","Habitat","Carrying capacity","Community"]],
+["Diffusion is the net movement of particles from:",["Low to high concentration","High to low concentration","A dilute solution to a concentrated solution only","One living cell to another using energy"]],
+["Osmosis is the movement of:",["Solute particles through any membrane","Water molecules through a partially permeable membrane","Oxygen from low to high concentration","Particles using cellular energy"]],
+["What happens to an animal cell placed in a hypotonic solution?",["It loses water and shrinks","It remains unchanged","It gains water and may burst","It becomes plasmolysed"]],
+["Which food test is used to detect starch?",["Iodine solution","Benedict’s solution","Biuret solution","Ethanol"]],
+["Enzymes are best described as substances that:",["Slow down chemical reactions","Speed up reactions without being used up","Are used up during digestion","Work equally well at every temperature"]]
 ];
 const letters=["A","B","C","D"],container=document.getElementById("mcqs");
-questions.forEach((q,i)=>{
- const section=document.createElement("div");section.className="question";
- const p=document.createElement("p");p.className="qtitle";p.textContent=(i+1)+". "+q[0];section.appendChild(p);
- const opts=document.createElement("div");opts.className="options";
- q[1].forEach((choice,j)=>{const lab=document.createElement("label");lab.className="option";const input=document.createElement("input");input.type="radio";input.name="q"+(i+1);input.value=letters[j];input.required=true;const span=document.createElement("span");span.textContent=letters[j]+". "+choice;lab.append(input,span);opts.appendChild(lab)});
- section.appendChild(opts);container.appendChild(section);
-});
+questions.forEach((q,i)=>{const section=document.createElement("div");section.className="question";const p=document.createElement("p");p.className="qtitle";p.textContent=(i+1)+". "+q[0];section.appendChild(p);const opts=document.createElement("div");opts.className="options";q[1].forEach((choice,j)=>{const lab=document.createElement("label");lab.className="option";const input=document.createElement("input");input.type="radio";input.name="q"+(i+1);input.value=letters[j];input.required=true;const span=document.createElement("span");span.textContent=letters[j]+". "+choice;lab.append(input,span);opts.appendChild(lab)});section.appendChild(opts);container.appendChild(section)});
 const form=document.getElementById("examForm"),btn=document.getElementById("submitBtn"),status=document.getElementById("status");
 function show(text,kind){status.textContent=text;status.className="status show "+kind}
-form.addEventListener("submit",async e=>{
- e.preventDefault();if(!form.reportValidity())return;
- if(!confirm("Are you sure you want to submit your answers? You cannot edit them after submission."))return;
- btn.disabled=true;btn.textContent="Submitting...";
- const mcq={};for(let i=1;i<=20;i++){const selected=form.querySelector('input[name="q'+i+'"]:checked');mcq["q"+i]=selected?selected.value:null}
- const written={q21:{a:document.getElementById("w21a").value.trim(),b:document.getElementById("w21b").value.trim(),c:document.getElementById("w21c").value.trim()},q22:document.getElementById("w22").value.trim(),q23:document.getElementById("w23").value.trim()};
- const payload={student_name:document.getElementById("studentName").value.trim(),student_class:document.getElementById("studentClass").value.trim(),mcq_answers:mcq,written_answers:written};
- try{
-  const res=await fetch(SUPABASE_URL+"/rest/v1/animalia_exam_submissions",{method:"POST",headers:{"apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+SUPABASE_ANON_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify(payload)});
-  if(!res.ok){const detail=await res.text();console.error(detail);throw new Error("Submission failed ("+res.status+").")}
-  form.reset();form.querySelectorAll("input,textarea,button").forEach(el=>{if(el!==btn)el.disabled=true});
-  btn.textContent="Submitted successfully";show("Your answers have been submitted successfully. Thank you!","success");
- }catch(err){console.error(err);btn.disabled=false;btn.textContent="Submit my answers";show("We could not submit your answers. Please check your internet connection and try again.","error")}
-});
+form.addEventListener("submit",async e=>{e.preventDefault();if(!form.reportValidity())return;if(!confirm("Are you sure you want to submit your answers? You cannot edit them after submission."))return;btn.disabled=true;btn.textContent="Submitting...";
+const mcq={};for(let i=1;i<=10;i++){const selected=form.querySelector('input[name="q'+i+'"]:checked');mcq["q"+i]=selected?selected.value:null}
+const written={q1:{a:document.getElementById("w1a").value.trim(),b:document.getElementById("w1b").value.trim(),c:document.getElementById("w1c").value.trim()},q2:{a:document.getElementById("w2a").value.trim(),b:document.getElementById("w2b").value.trim(),c:document.getElementById("w2c").value.trim()},q3:{a:document.getElementById("w3a").value.trim(),b:document.getElementById("w3b").value.trim(),c:document.getElementById("w3c").value.trim()}};
+const payload={student_name:document.getElementById("studentName").value.trim(),student_class:document.getElementById("studentClass").value.trim(),mcq_answers:mcq,written_answers:written};
+try{const res=await fetch(SUPABASE_URL+"/rest/v1/animalia_exam_submissions",{method:"POST",headers:{"apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+SUPABASE_ANON_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify(payload)});if(!res.ok){const detail=await res.text();console.error(detail);throw new Error("Submission failed ("+res.status+").")}form.querySelectorAll("input,textarea").forEach(el=>el.disabled=true);btn.textContent="Submitted successfully";show("Your answers have been submitted successfully. Thank you!","success")}catch(err){console.error(err);btn.disabled=false;btn.textContent="Submit my answers";show("We could not submit your answers. Please check your internet connection and try again.","error")}});
 </script></body></html>
