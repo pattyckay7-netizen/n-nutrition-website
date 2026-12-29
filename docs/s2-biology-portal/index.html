@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07552d">
+<title>Senior Two Biology Examination</title>
+<style>
+:root{--green:#07552d;--deep:#003b22;--pale:#edf7f0;--ink:#17251c;--muted:#66756b;--line:#dce7df}
+*{box-sizing:border-box}body{margin:0;background:#f3f6f3;color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif}
+header{background:linear-gradient(120deg,var(--deep),#08743b);color:#fff;padding:28px 18px;text-align:center}
+header .school{font-size:12px;letter-spacing:2px;opacity:.85;font-weight:700}
+header h1{font-size:clamp(24px,4vw,34px);margin:8px 0 4px}
+header p{margin:0;opacity:.9}
+main{max-width:850px;margin:24px auto;padding:0 14px 40px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 5px 20px #183d2410;margin-bottom:16px}
+.meta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:15px}
+.pill{background:#e6f3e9;color:var(--deep);border-radius:30px;padding:6px 13px;font-weight:700;font-size:13px}
+label{display:block;font-weight:700;margin-bottom:7px}
+input[type=text]{width:100%;padding:13px;border:1px solid #bdcec1;border-radius:9px;font-size:16px}
+.instructions{color:var(--muted);font-size:14px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.progress{height:8px;background:#e8eee9;border-radius:20px;overflow:hidden;margin:12px 0}
+.progress span{display:block;height:100%;width:0;background:#16834a;transition:width .2s}
+.question{padding:18px 0;border-bottom:1px solid var(--line)}
+.question:last-child{border-bottom:0}
+.question h3{font-size:16px;margin:0 0 12px}
+.option{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;margin:7px 0;border:1px solid #e2eae4;border-radius:9px;cursor:pointer}
+.option:hover{background:#f6faf7;border-color:#a9c7b1}
+.option input{margin-top:4px;accent-color:var(--green)}
+button{border:0;border-radius:10px;padding:14px 20px;font-size:16px;font-weight:700;cursor:pointer}
+.primary{background:var(--green);color:#fff;width:100%}.primary:hover{background:var(--deep)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.result{text-align:center}.score{font-size:54px;line-height:1.2;font-weight:800;color:var(--green);margin:8px}
+.pass{color:#13733a}.fail{color:#b42318}
+.review{text-align:left;margin-top:20px}.review-item{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.hidden{display:none}.small{font-size:13px;color:var(--muted)}
+@media(max-width:600px){.panel{padding:16px}header{padding:23px 14px}}
+</style></head>
+<body>
+<header><div class="school">STUDENT ASSESSMENT</div><h1>Biology Examination</h1><p>Senior Two (S2) · Academic Year 2026–2027</p><div class="meta"><span class="pill">20 Questions</span><span class="pill">20 Marks</span><span class="pill">Pass Mark: 15/20</span></div></header>
+<main>
+<section class="panel" id="intro">
+<label for="student">Student's full name</label><input id="student" type="text" maxlength="80" placeholder="Enter your full name" autocomplete="name">
+<p class="instructions">Answer all questions. Select one answer for each question. Each question carries one mark. Your result will be displayed immediately after submission.</p>
+<button class="primary" id="start">Start Examination</button>
+</section>
+<section class="panel hidden" id="exam">
+<div class="topline"><strong>Multiple Choice Questions</strong><strong id="count">0 / 20 answered</strong></div>
+<div class="progress"><span id="bar"></span></div>
+<form id="quiz">
+<div id="questions"></div>
+<button class="primary" type="submit" id="submit" disabled>Submit Examination</button>
+</form>
+<p class="small">Please review your answers before submitting. You must answer all 20 questions.</p>
+</section>
+<section class="panel hidden result" id="result" aria-live="polite">
+<h2>Examination Result</h2><p id="studentResult"></p><div class="score" id="score"></div><h2 id="status"></h2><p id="remark"></p>
+<div class="review" id="review"></div>
+<button class="primary" onclick="location.reload()">Finish</button>
+</section>
+</main>
+<script>
+const data = [
+["Which feature is common to all animals?",["They have cell walls","They make their own food","They are multicellular","They have chloroplasts"],2],
+["Which group of chordates uses gills and fins to live in water?",["Mammals","Pisces","Birds","Reptiles"],1],
+["An arthropod has:",["Jointed appendages and a segmented body","A backbone","Feathers","A soft body without segments"],0],
+["Which organism is a decomposer in a food chain?",["Grass","Snake","Grasshopper","Fungus"],3],
+["The maximum population an area can support without being strained is its:",["Food chain","Habitat","Carrying capacity","Community"],2],
+["Diffusion is the net movement of particles from:",["Low to high concentration","High to low concentration","One organism to another","A cold place to a hot place"],1],
+["Osmosis is the movement of:",["Mineral salts through air","Water molecules through a partially permeable membrane","Food through the digestive system","Oxygen through the lungs"],1],
+["What happens to an animal cell placed in a hypotonic solution?",["It loses water and shrinks","It remains unchanged","It gains water and may burst","It immediately dies from lack of oxygen"],2],
+["Which food test is used to detect starch?",["Iodine solution","Benedict's solution","Biuret test","Ethanol test"],0],
+["Enzymes are best described as substances that:",["Are used up in every reaction","Speed up reactions without being used up","Stop all chemical reactions","Only work outside living organisms"],1],
+["Which two characteristics are typical of mammals?",["Hair or fur and females produce milk","Scales and gills","Feathers and wings","Moist skin and external fertilisation"],0],
+["Which feature distinguishes insects from arachnids?",["Insects have eight legs","Arachnids have six legs","Insects have six legs while arachnids have eight","Both have exactly ten legs"],2],
+["Which pair gives one useful and one harmful arthropod?",["Mosquito and housefly, both useful","Bee for pollination and mosquito for spreading disease","Tick for pollination and bee for spreading disease","Spider and butterfly, both harmful"],1],
+["An ecosystem is:",["Only the animals in an area","Only the plants in an area","A single organism","Living organisms interacting with one another and their environment"],3],
+["A population is:",["Organisms of the same species living in one area","All ecosystems in the world","All different habitats","Only non-living things in an area"],0],
+["Which is the correct food chain using grass, grasshopper, frog and snake?",["Snake → grass → frog → grasshopper","Grasshopper → grass → snake → frog","Grass → grasshopper → frog → snake","Frog → snake → grass → grasshopper"],2],
+["What happens to energy as it passes from one trophic level to the next?",["Energy increases at every level","Some energy is lost, for example as heat","All energy is transferred","Energy disappears completely at the first level"],1],
+["Which statement correctly describes active transport?",["It uses energy to move substances against a concentration gradient","It always moves water only","It requires no energy","It moves particles only from high to low concentration"],0],
+["How do you test a food sample for starch?",["Add iodine; a positive result remains colourless","Add Benedict's solution and heat; it turns blue","Add ethanol; it forms a purple colour","Add iodine; a positive result turns blue-black"],3],
+["A balanced diet contains:",["Only proteins and carbohydrates","Only fruits and vegetables","All essential nutrients in the correct proportions","More fats than all other nutrients"],2]
+];
+const letters=["A","B","C","D"];let answers={};
+const root=document.getElementById("questions");
+data.forEach((item,i)=>{const box=document.createElement("div");box.className="question";const h=document.createElement("h3");h.textContent=(i+1)+". "+item[0];box.appendChild(h);item[1].forEach((opt,j)=>{const lab=document.createElement("label");lab.className="option";const radio=document.createElement("input");radio.type="radio";radio.name="q"+i;radio.value=j;radio.addEventListener("change",()=>{answers[i]=j;updateProgress()});const span=document.createElement("span");span.textContent=letters[j]+". "+opt;lab.append(radio,span);box.appendChild(lab)});root.appendChild(box)});
+function updateProgress(){const n=Object.keys(answers).length;document.getElementById("count").textContent=n+" / 20 answered";document.getElementById("bar").style.width=(n/20*100)+"%";document.getElementById("submit").disabled=n!==20}
+document.getElementById("start").addEventListener("click",()=>{if(!document.getElementById("student").value.trim()){alert("Please enter the student's full name.");return}document.getElementById("intro").classList.add("hidden");document.getElementById("exam").classList.remove("hidden");window.scrollTo(0,0)});
+document.getElementById("quiz").addEventListener("submit",e=>{e.preventDefault();if(Object.keys(answers).length!==20)return;let score=0;data.forEach((q,i)=>{if(answers[i]===q[2])score++});document.getElementById("exam").classList.add("hidden");document.getElementById("result").classList.remove("hidden");document.getElementById("studentResult").textContent="Student: "+document.getElementById("student").value.trim();document.getElementById("score").textContent=score+"/20";const passed=score>=15;document.getElementById("status").textContent=passed?"PASS":"FAIL";document.getElementById("status").className=passed?"pass":"fail";document.getElementById("remark").textContent=passed?"Congratulations. You have achieved the pass mark.":"You scored below the required pass mark of 15.";const review=document.getElementById("review");const title=document.createElement("h3");title.textContent="Answer Review";review.appendChild(title);data.forEach((q,i)=>{const p=document.createElement("div");p.className="review-item";const ok=answers[i]===q[2];p.textContent=(i+1)+". Your answer: "+letters[answers[i]]+" · Correct answer: "+letters[q[2]]+" — "+(ok?"Correct":"Incorrect");p.style.color=ok?"#13733a":"#b42318";review.appendChild(p)});window.scrollTo(0,0)});
+</script></body></html>
